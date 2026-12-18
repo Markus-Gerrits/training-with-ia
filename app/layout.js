@@ -1,4 +1,4 @@
-export const metadata = { title: 'Training with IA' }
+export const metadata = { title: 'Em construção | Jogo de cartas' }
 
 export default function RootLayout({ children }) {
   return (

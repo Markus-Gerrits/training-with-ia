@@ -1,0 +1,89 @@
+body {
+  margin: 0;
+  background: #100d0b;
+  color: #f5e8d2;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+main {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  background:
+    linear-gradient(90deg, #100d0bde, #100d0ba8 35%, transparent 56%),
+    url('/forja.webp') 65% center / cover no-repeat;
+}
+
+section {
+  width: 46%;
+  text-align: center;
+  text-shadow: 0 2px 12px #000;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #eabc74;
+}
+
+svg { width: clamp(52px, 5vw, 86px); }
+
+.ornament::before, .ornament::after {
+  content: '';
+  width: 17%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+
+.ornament::after { transform: rotate(180deg); }
+
+h1 {
+  font-size: 5.6vw;
+  font-weight: normal;
+  letter-spacing: -.045em;
+  margin: .32em 0 .25em;
+}
+
+p {
+  margin: auto;
+  max-width: min(34vw, 36ch);
+  color: #e4d6c6;
+  font: clamp(16px, 1.35vw, 24px)/1.65 system-ui, sans-serif;
+}
+
+.diamonds {
+  margin: 2.25rem auto 0;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: #edb769;
+  box-shadow: -12px 12px 0 -2px #a47942, 12px -12px 0 -2px #a47942;
+}
+
+@media (max-aspect-ratio: 6/5), (max-width: 700px) {
+  main {
+    grid-template-rows: 1fr auto;
+    background: none;
+  }
+
+  main::before {
+    content: '';
+    height: 100%;
+    min-height: 54svh;
+    background:
+      linear-gradient(transparent 70%, #100d0b),
+      url('/forja.webp') 86% top / cover no-repeat;
+  }
+
+  section {
+    width: 100%;
+    margin-top: -2rem;
+    padding-bottom: 7svh;
+    position: relative;
+  }
+
+  h1 { font-size: min(12vw, 72px); }
+  p { max-width: min(85vw, 38ch); }
+}
