@@ -3,6 +3,11 @@ import './home.css'
 export default function Home() {
   return (
     <main>
+      <picture className="forge">
+        <source media="(max-aspect-ratio: 3/5)" type="image/avif" srcSet="/forja-mobile.avif" />
+        <source type="image/avif" srcSet="/forja.avif" />
+        <img src="/forja.webp" alt="" fetchPriority="high" />
+      </picture>
       <section>
         <div className="ornament" aria-hidden="true">
           <svg viewBox="0 0 80 64" fill="none" stroke="currentColor" strokeWidth="1.6">

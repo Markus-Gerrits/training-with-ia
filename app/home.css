@@ -9,12 +9,30 @@ main {
   min-height: 100svh;
   display: grid;
   align-items: center;
-  background:
-    linear-gradient(90deg, #100d0bde, #100d0ba8 35%, transparent 56%),
-    url('/forja.webp') 65% center / cover no-repeat;
+  position: relative;
+}
+
+.forge,
+.forge img,
+.forge::after {
+  position: absolute;
+  inset: 0;
+}
+
+.forge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% center;
+}
+
+.forge::after {
+  content: '';
+  background: linear-gradient(90deg, #100d0bde, #100d0ba8 35%, transparent 56%);
 }
 
 section {
+  position: relative;
   width: 46%;
   text-align: center;
   text-shadow: 0 2px 12px #000;
@@ -65,23 +83,24 @@ p {
 @media (max-aspect-ratio: 6/5), (max-width: 700px) {
   main {
     grid-template-rows: 1fr auto;
-    background: none;
   }
 
-  main::before {
-    content: '';
-    height: 100%;
+  .forge {
+    position: relative;
+    align-self: stretch;
     min-height: 54svh;
-    background:
-      linear-gradient(transparent 70%, #100d0b),
-      url('/forja.webp') 86% top / cover no-repeat;
+  }
+
+  .forge img { object-position: 86% top; }
+
+  .forge::after {
+    background: linear-gradient(transparent 70%, #100d0b);
   }
 
   section {
     width: 100%;
     margin-top: -2rem;
     padding-bottom: 7svh;
-    position: relative;
   }
 
   h1 { font-size: min(12vw, 72px); }
