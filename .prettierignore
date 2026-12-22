@@ -1,0 +1,8 @@
+.agents/
+.aws/
+.codex/
+.next/
+out/
+build/
+package-lock.json
+skills-lock.json

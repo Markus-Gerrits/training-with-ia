@@ -19,7 +19,10 @@ export default function Home() {
           </svg>
         </div>
         <h1>Em construção</h1>
-        <p>Entre as ruínas de um reino medieval, estamos forjando um novo jogo de cartas para o navegador.</p>
+        <p>
+          Entre as ruínas de um reino medieval, estamos forjando um novo jogo de cartas para o
+          navegador.
+        </p>
         <div className="diamonds" aria-hidden="true" />
       </section>
     </main>

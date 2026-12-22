@@ -2,6 +2,18 @@
 
 Este repositório é um ambiente de estudo para desenvolver habilidades técnicas com agentes de inteligência artificial.
 
+## Manutenção do AGENTS.md
+
+Sempre que o projeto ganhar uma funcionalidade, ferramenta, comando, convenção ou regra, atualize este arquivo na mesma tarefa. Registre o que os próximos agentes precisam saber para trabalhar no projeto. Quando algo mudar ou for removido, revise também as instruções correspondentes.
+
+## Análise e formatação
+
+- Use `npm run lint` para verificar o código sem aplicar correções. O arquivo `eslint.config.mjs` usa as regras Core Web Vitals do Next.js e o `eslint-config-prettier` para desativar regras que conflitam com o Prettier.
+- O projeto usa ESLint 9 porque o ESLint 10 apresentou incompatibilidade com a configuração do Next.js 16.2.12. Ao atualizar essas dependências, verifique a compatibilidade com `npm run lint`.
+- Siga o estilo definido em `.prettierrc.json`. Use aspas simples em JavaScript, omita pontos e vírgulas quando possível e adote 100 caracteres como largura de referência por linha.
+- Use `npm run format` para formatar os arquivos do projeto. O Prettier respeita as exclusões de `.prettierignore`, incluindo diretórios de ferramentas, saídas de compilação e arquivos de bloqueio de dependências.
+- Use `npm run format:check` para verificar a formatação sem alterar os arquivos.
+
 ## Desempenho e responsividade do jogo
 
 Aplique estas regras desde o início da implementação do jogo. A tela temporária “Em construção” fica fora desse escopo.
