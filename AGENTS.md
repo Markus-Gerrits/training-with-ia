@@ -14,6 +14,15 @@ Sempre que o projeto ganhar uma funcionalidade, ferramenta, comando, convenção
 - Use `npm run format` para formatar os arquivos do projeto. O Prettier respeita as exclusões de `.prettierignore`, incluindo diretórios de ferramentas, saídas de compilação e arquivos de bloqueio de dependências.
 - Use `npm run format:check` para verificar a formatação sem alterar os arquivos.
 
+## GitHub Actions
+
+- Em pull requests, o workflow `.github/workflows/code-quality.yml` usa Node.js 24 e `npm ci` com o Husky desativado. Executa `npm run lint` e `npm run format:check` no projeto inteiro. O Prettier roda mesmo se o ESLint falhar.
+
+## Pre-commit
+
+- Use Node.js 22.22.1 ou superior para o lint-staged. Ao instalar as dependências de desenvolvimento com `npm ci` ou `npm install`, o script `prepare` ativa o Husky.
+- O hook `.husky/pre-commit` executa `npx lint-staged --continue-on-error`. A configuração em `package.json` verifica apenas os arquivos preparados para o commit com ESLint para JavaScript e TypeScript e Prettier para formatos reconhecidos. Erros bloqueiam o commit sem correção automática. Após corrigir, use `git add` nas alterações desejadas e tente novamente.
+
 ## Desempenho e responsividade do jogo
 
 Aplique estas regras desde o início da implementação do jogo. A tela temporária “Em construção” fica fora desse escopo.
