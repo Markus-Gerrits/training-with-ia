@@ -18,7 +18,7 @@ export default function Home() {
             <path d="M40 15Q42 27 50 29Q42 31 40 43Q38 31 30 29Q38 27 40 15" fill="currentColor" />
           </svg>
         </div>
-        <h1>Em manutenção</h1>
+        <h1>Em construção</h1>
         <p>
           Entre as ruínas de um reino medieval, estamos forjando um novo jogo de cartas para o
           navegador.
