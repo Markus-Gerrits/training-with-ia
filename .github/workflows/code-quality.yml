@@ -1,4 +1,4 @@
-name: ESLint e Prettier
+name: ESLint, Prettier e Vitest
 
 on: pull_request
 
@@ -31,3 +31,7 @@ jobs:
       - name: Prettier
         if: "!cancelled() && steps.install.outcome == 'success'"
         run: npm run format:check
+
+      - name: Testes de integração
+        if: "!cancelled() && steps.install.outcome == 'success'"
+        run: npm test
