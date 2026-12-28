@@ -16,7 +16,7 @@ Sempre que o projeto ganhar uma funcionalidade, ferramenta, comando, convenção
 
 ## GitHub Actions
 
-- Em pull requests, o workflow `.github/workflows/code-quality.yml` usa Node.js 24 e `npm ci` com o Husky desativado. Executa `npm run lint` e `npm run format:check` no projeto inteiro. O Prettier roda mesmo se o ESLint falhar.
+- Em pull requests, o workflow `.github/workflows/code-quality.yml` usa Node.js 24 e `npm ci` com o Husky desativado. Executa `npm run lint`, `npm run format:check` e `npm test`. Após a instalação bem-sucedida, o Prettier e os testes rodam mesmo se uma verificação anterior falhar, salvo cancelamento.
 
 ## Pre-commit
 
@@ -32,3 +32,8 @@ Aplique estas regras desde o início da implementação do jogo. A tela temporá
 - Teste o primeiro acesso com cache vazio e conexão lenta.
 - Verifique a fluidez das animações e a resposta às interações em celulares e computadores.
 - Monitore as Core Web Vitals (LCP, INP e CLS) para identificar regressões de desempenho.
+
+## Testes de integração
+
+- Use `npm test` para gerar o build de produção e executar o Vitest uma vez. Em `tests/routes.test.js`, o Next.js atende em uma porta local dinâmica durante os testes e encerra ao final, inclusive se uma asserção falhar.
+- Os testes verificam o status 200 e o título “Em construção” na home e o status 404 em uma rota inexistente. Atualize a expectativa quando a tela temporária mudar.
